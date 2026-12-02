@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FundFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/output.css">
+    <link rel="stylesheet" href="../css/fundflow.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="app-body font-sans text-dark-slate pt-20">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+
+        <!-- EMPTY STATE -->
+        <div id="emptyState" class="hidden">
+
+            <section class="hero">
+                <div>
+                    <h1>Pegang Kendali Keuangan Mahasiswamu Bersama FundFlow</h1>
+                    <p>Mau lihat bagaimana uangmu bekerja? Atur strategi, catat pengeluaran, dan capai target keuanganmu di sini.</p>
+                    <a href="simulation.html" class="ff-btn ff-btn-white">Mulai Simulasi <svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                    <small>Butuh sekitar 2 menit. Datamu tersimpan di perangkat ini.</small>
+                </div>
+                <div class="hero-art"><div><img src="../assets/main_hero_web.png" alt="Ilustrasi mahasiswa mengelola keuangan"></div></div>
+            </section>
+
+            <section class="ff-section">
+                <h2 class="ff-section-title">Cara memulai</h2>
+                <div class="ff-grid-3">
+                    <div class="ff-card step-card"><div class="step-ico "><svg class="ico ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></div><div><h3>Atur saldo awal</h3><p>Pilih periode simulasi lalu isi uang yang kamu pegang.</p></div></div>
+                    <div class="ff-card step-card"><div class="step-ico green"><svg class="ico ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></div><div><h3>Catat beban wajib</h3><p>Masukkan kos, makan, transport, dan pengeluaran tetap lainnya.</p></div></div>
+                    <div class="ff-card step-card"><div class="step-ico amber"><svg class="ico ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><div><h3>Tentukan target</h3><p>Siapkan dana darurat, UKT, atau liburan dengan tenggat jelas.</p></div></div>
+                </div>
+            </section>
+
+            <section class="ff-section">
+                <h2 class="ff-section-title">Terbuka setelah simulasi dimulai</h2>
+                <div class="ff-grid-3">
+                    <div class="preview-card"><span class="ff-pill lock"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Terkunci</span><div class="step-ico "><svg class="ico ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div><h3>Ringkasan dashboard</h3><p>Saldo, pemasukan, beban, dan grafik pengeluaranmu dalam satu layar.</p></div>
+                    <div class="preview-card"><span class="ff-pill lock"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Terkunci</span><div class="step-ico green"><svg class="ico ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><h3>Goals dan pencapaian</h3><p>Pantau progres tiap target dan kumpulkan pencapaian.</p></div>
+                    <div class="preview-card"><span class="ff-pill lock"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Terkunci</span><div class="step-ico amber"><svg class="ico ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div><h3>Insight keuangan</h3><p>Analisis kebiasaan, risiko, dan tren saldo harianmu.</p></div>
+                </div>
+            </section>
+
+            <section class="ff-card">
+                <h2 class="ff-section-title">Tips awal untuk mahasiswa</h2>
+                <ul class="tips">
+                    <li><div class="step-ico amber" style="width:2.4rem;height:2.4rem"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg></div><div><b>Sisihkan di awal</b><span>Pisahkan dana target sebelum membelanjakan sisanya.</span></div></li>
+                    <li><div class="step-ico amber" style="width:2.4rem;height:2.4rem"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div><div><b>Siapkan dana darurat</b><span>Cadangan kecil mencegah satu kejutan merusak seluruh bulan.</span></div></li>
+                    <li><div class="step-ico amber" style="width:2.4rem;height:2.4rem"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></div><div><b>Catat setiap hari</b><span>Pengeluaran kecil yang tidak dicatat sering jadi penyebab uang cepat habis.</span></div></li>
+                </ul>
+            </section>
+
+        </div>
+
+
+        <!-- FILLED STATE -->
+        <div id="filledState" class="hidden">
+
+            <!-- HEADER DASHBOARD -->
+            <div class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+
+                <div>
+                    <h1 class="text-2xl font-bold text-dark-slate">
+                        Halo, <span id="userName">User</span>!
+                    </h1>
+
+                    <p class="text-dark-slate/70">
+                        Berikut ringkasan kondisi keuanganmu saat ini.
+                    </p>
+                </div>
+
+                <button
+                    id="resetSimulationBtn"
+                    class="bg-danger-red hover:bg-red-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition shadow-sm whitespace-nowrap">
+                    Reset Simulasi
+                </button>
+
+            </div>
+
+
+            <!-- WARNING BANNER -->
+            <div id="warningBanner"
+                 class="hidden bg-danger-red/10 border border-danger-red text-danger-red p-4 rounded-xl mb-6 items-start gap-3">
+
+                <svg class="ico ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+
+                <div>
+                    <p class="font-bold">Peringatan Dana Menipis!</p>
+
+                    <p class="text-sm">
+                        Sisa saldo bulan ini sudah di bawah 30% dari anggaran. Segera berhemat!
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- RINGKASAN KEUANGAN -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-border-gray">
+                    <p class="text-sm font-medium text-dark-slate/60 mb-1">
+                        Saldo Saat Ini
+                    </p>
+
+                    <p id="totalSaldo" class="text-3xl font-bold text-dark-slate">
+                        Rp 0
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-border-gray">
+                    <p class="text-sm font-medium text-dark-slate/60 mb-1">
+                        Total Pemasukan (Awal)
+                    </p>
+
+                    <p id="totalPemasukan" class="text-3xl font-bold text-primary-green">
+                        Rp 0
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-border-gray">
+                    <p class="text-sm font-medium text-dark-slate/60 mb-1">
+                        Total Beban Wajib
+                    </p>
+
+                    <p id="totalPengeluaran" class="text-3xl font-bold text-danger-red">
+                        Rp 0
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- SIMULASI WAKTU -->
+            <div class="bg-white rounded-2xl shadow-sm border border-border-gray p-6 mb-6">
+
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+
+                    <div class="flex items-center gap-4">
+
+                        <div class="bg-primary-blue/10 p-3 rounded-full">
+                            <span class="text-primary-blue"><svg class="ico ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></span>
+                        </div>
+
+                        <div>
+                            <p class="text-sm text-dark-slate/60">
+                                Bulan ke-<span id="currentMonth">1</span> |
+                                Hari ke-<span id="currentDay">1</span> dari
+                                <span id="maxDays">30</span>
+                            </p>
+
+                            <p class="text-lg font-bold text-dark-slate">
+                                Majukan Waktu Simulasi
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <button
+                        id="nextDayBtn"
+                        class="w-full md:w-auto bg-primary-blue hover:bg-primary-blue-dark text-white font-semibold px-8 py-3 rounded-lg transition shadow-md transform hover:scale-[1.02] active:scale-[0.98]">
+                        Majukan Hari <svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- KEINGINAN PRIBADI -->
+            <div class="bg-white rounded-2xl shadow-sm border border-border-gray p-6 mb-6">
+
+                <div class="flex items-center gap-3 mb-4">
+
+                    <span class="text-primary-blue"><svg class="ico ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg></span>
+
+                    <div>
+                        <h3 class="font-bold text-lg text-dark-slate">
+                            Keinginan Pribadi
+                        </h3>
+
+                        <p class="text-sm text-dark-slate/60">
+                            Catat pengeluaran untuk kesenanganmu.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2 mb-4">
+
+                    <input
+                        type="text"
+                        id="namaWant"
+                        placeholder="Nama (misal: Nonton)"
+                        class="flex-1 px-4 py-2.5 border border-border-gray rounded-lg focus:ring-2 focus:ring-primary-blue outline-none bg-light-bg">
+
+                    <input
+                        type="text"
+                        id="jumlahWant"
+                        placeholder="Jumlah (Rp)"
+                        class="sm:w-1/3 px-4 py-2.5 border border-border-gray rounded-lg focus:ring-2 focus:ring-primary-blue outline-none bg-light-bg">
+
+                    <button
+                        id="addWantBtn"
+                        type="button"
+                        class="bg-primary-blue hover:bg-primary-blue-dark text-white px-6 py-2.5 rounded-lg font-bold transition">
+                        Tambah
+                    </button>
+
+                </div>
+
+                <ul id="listWants" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                    <!-- Diisi oleh JavaScript -->
+                </ul>
+
+            </div>
+
+
+            <!-- GRAFIK DAN STATUS KEUANGAN -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+
+                <!-- GRAFIK PENGELUARAN -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-border-gray">
+
+                    <h3 class="font-bold text-lg mb-4">
+                        Grafik Pengeluaran
+                    </h3>
+
+                    <div class="h-64 flex items-center justify-center">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <!-- STATUS KEUANGAN -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-border-gray flex flex-col justify-center items-center">
+
+                    <h3 class="font-bold text-lg mb-4">
+                        Status Keuangan
+                    </h3>
+
+                    <div class="relative w-40 h-40">
+
+                        <canvas id="goalChart"></canvas>
+
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+
+                            <span id="goalPercentage" class="text-2xl font-bold text-primary-blue">
+                                0%
+                            </span>
+
+                            <span class="text-xs text-dark-slate/60">
+                                Tercapai
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <p id="goalName" class="mt-4 font-semibold text-dark-slate">
+                        Target: -
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- RINCIAN BEBAN WAJIB -->
+            <div class="bg-white rounded-2xl shadow-sm border border-border-gray p-6">
+
+                <h3 class="font-bold text-lg mb-4">
+                    Rincian Beban Wajib
+                </h3>
+
+                <div class="overflow-x-auto">
+
+                    <table class="w-full text-left">
+
+                        <thead>
+                            <tr class="border-b border-border-gray text-dark-slate/60 text-sm">
+
+                                <th class="pb-3 font-medium">
+                                    Nama Beban
+                                </th>
+
+                                <th class="pb-3 font-medium text-right">
+                                    Jumlah
+                                </th>
+
+                            </tr>
+                        </thead>
+
+                        <tbody id="bebanTableBody">
+                            <!-- Diisi oleh JavaScript -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- MODAL EVENT -->
+    <div id="eventModal"
+         class="fixed inset-0 bg-black/50 z-[100] hidden items-center justify-center p-4">
+
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 text-center animate-fade-in">
+
+            <!-- IKON EVENT -->
+            <div id="eventIconContainer"
+                 class="w-20 h-20 bg-danger-red/10 rounded-full flex items-center justify-center mx-auto mb-4">
+
+                <span id="eventIcon" class="text-danger-red"><svg class="ico ico-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+
+            </div>
+
+
+            <!-- INFORMASI EVENT -->
+            <h2 id="eventTitle" class="text-2xl font-bold text-dark-slate mb-2">
+                Event
+            </h2>
+
+            <p id="eventDescription" class="text-dark-slate/70 mb-6 text-sm">
+                Deskripsi
+            </p>
+
+
+            <!-- BIAYA EVENT -->
+            <div class="flex justify-between items-center bg-light-bg p-4 rounded-lg mb-6 border border-border-gray">
+
+                <span id="eventCostLabel" class="text-sm font-medium text-dark-slate/60">
+                    Total Pengeluaran
+                </span>
+
+                <span id="eventCost" class="text-lg font-bold text-danger-red">
+                    Rp 0
+                </span>
+
+            </div>
+
+
+            <!-- TOMBOL AKSI -->
+            <div class="flex flex-col gap-3">
+
+                <!-- TOMBOL DANA DARURAT -->
+                <button
+                    id="useEmergencyFundBtn"
+                    class="hidden w-full bg-primary-blue hover:bg-primary-blue-dark text-white font-bold py-3 rounded-lg transition shadow-md flex items-center justify-center gap-2">
+                    <svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> Gunakan Dana Darurat
+                </button>
+
+                <div class="flex gap-3">
+
+                    <button
+                        id="ignoreEventBtn"
+                        class="flex-1 bg-white border border-border-gray hover:bg-gray-50 text-dark-slate font-semibold py-3 rounded-lg transition">
+                        Abaikan
+                    </button>
+
+                    <button
+                        id="payEventBtn"
+                        class="flex-1 bg-danger-red hover:bg-red-600 text-white font-semibold py-3 rounded-lg transition shadow-md">
+                        Bayar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script type="module">
+        import { Layout } from '../js/ui/layout.js';
+        import { Dashboard } from '../js/logic/dashboard.js';
+
+        Layout.render();
+        Dashboard.init();
+    </script>
+
+</body>
+</html>

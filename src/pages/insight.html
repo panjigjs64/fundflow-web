@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insight - FundFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/output.css">
+    <link rel="stylesheet" href="../css/fundflow.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="app-body font-sans text-dark-slate pt-20">
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="mb-8 text-center md:text-left">
+            <h1 class="text-2xl md:text-3xl font-bold text-dark-slate">Insight & Analisis Keuangan</h1>
+            <p class="text-dark-slate/70 mt-2">Pahami ke mana uangmu pergi dan bagaimana performa anggaranmu.</p>
+        </div>
+
+        <!-- Empty State -->
+        <div id="insightEmpty" class="hidden bg-white rounded-2xl shadow-sm border border-border-gray p-8 text-center">
+            <h2 class="text-xl font-bold mb-2">Belum Ada Data</h2>
+            <p class="text-dark-slate/70 mb-6">Mulai simulasi untuk melihat analisis keuanganmu.</p>
+            <a href="simulation.html" class="inline-block bg-primary-blue hover:bg-primary-blue-dark text-white font-semibold px-6 py-3 rounded-lg transition">
+                Mulai Simulasi
+            </a>
+        </div>
+
+
+        <!-- Pratinjau yang terbuka setelah simulasi -->
+        <div id="insightPreview" class="ff-section" style="margin-top:2rem">
+            <h2 class="ff-section-title">Yang akan kamu dapatkan</h2>
+            <div class="ff-grid-3">
+            <div class="preview-card"><span class="ff-pill lock"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Terkunci</span><div class="step-ico "><svg class="ico ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div><h3>Kebiasaan pengeluaran</h3><p>Lihat kategori yang paling banyak menyedot uangmu.</p></div>
+            <div class="preview-card"><span class="ff-pill lock"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Terkunci</span><div class="step-ico green"><svg class="ico ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg></div><h3>Potensi penghematan</h3><p>Temukan pos yang bisa dikurangi tanpa mengorbankan kebutuhan.</p></div>
+            <div class="preview-card"><span class="ff-pill lock"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Terkunci</span><div class="step-ico amber"><svg class="ico ico-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div><h3>Tren saldo harian</h3><p>Pantau naik turunnya saldo dari hari ke hari.</p></div>
+            </div>
+        </div>
+
+        <!-- Filled State -->
+        <div id="insightFilled" class="hidden">
+            
+            <!-- BARU: Grid 4 Kartu Analisis -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                
+                <!-- Kartu 1: Kebiasaan Pengeluaran -->
+                <div class="bg-white rounded-2xl shadow-sm border border-border-gray p-6 flex flex-col items-center text-center">
+                    <h3 class="font-bold text-lg text-dark-slate mb-4 w-full text-left">Kebiasaan Pengeluaran</h3>
+                    <div class="w-24 h-24 bg-primary-blue/10 text-primary-blue rounded-full flex items-center justify-center mb-4">
+                        <svg class="ico ico-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+                    </div>
+                    <p id="habitText" class="text-sm text-dark-slate/80">Menganalisis...</p>
+                </div>
+
+                <!-- Kartu 2: Potensi Penghematan -->
+                <div class="bg-white rounded-2xl shadow-sm border border-border-gray p-6 flex flex-col items-center text-center">
+                    <h3 class="font-bold text-lg text-dark-slate mb-4 w-full text-left">Potensi Penghematan</h3>
+                    <div class="w-24 h-24 bg-primary-green/10 text-primary-green rounded-full flex items-center justify-center mb-4">
+                        <svg class="ico ico-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg>
+                    </div>
+                    <p id="savingText" class="text-sm text-dark-slate/80">Menghitung...</p>
+                </div>
+
+                <!-- Kartu 3: Faktor Risiko -->
+                <div class="bg-white rounded-2xl shadow-sm border border-border-gray p-6 flex flex-col items-center text-center">
+                    <h3 class="font-bold text-lg text-dark-slate mb-4 w-full text-left">Faktor Risiko</h3>
+                    <div class="w-24 h-24 bg-danger-red/10 text-danger-red rounded-full flex items-center justify-center mb-4">
+                        <svg class="ico ico-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </div>
+                    <p id="riskText" class="text-sm text-dark-slate/80">Mengevaluasi...</p>
+                </div>
+
+                <!-- Kartu 4: Penyesuaian Tujuan -->
+                <div class="bg-white rounded-2xl shadow-sm border border-border-gray p-6 flex flex-col items-center text-center">
+                    <h3 class="font-bold text-lg text-dark-slate mb-4 w-full text-left">Penyesuaian Tujuan</h3>
+                    <div class="w-24 h-24 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mb-4">
+                        <svg class="ico ico-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                    </div>
+                    <p id="goalAdjustText" class="text-sm text-dark-slate/80">Meninjau...</p>
+                </div>
+
+            </div>
+
+            <!-- Grafik Tren Saldo Harian -->
+            <div class="bg-white rounded-2xl shadow-sm border border-border-gray p-6 mb-8">
+                <h3 class="font-bold text-lg text-dark-slate mb-4">Tren Saldo Harian</h3>
+                <div class="h-64">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Tabel Rincian Kinerja -->
+            <div class="mb-8">
+                <h2 class="text-xl font-bold text-dark-slate mb-4">Rincian Kinerja Anggaran</h2>
+                <div id="insightPerformanceTable" class="space-y-4">
+                    <!-- Diisi oleh JS -->
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script type="module">
+        import { Layout } from '../js/ui/layout.js';
+        import { Insight } from '../js/logic/insight.js';
+        Layout.render();
+        Insight.init();
+    </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goals - FundFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/output.css">
+    <link rel="stylesheet" href="../css/fundflow.css">
+</head>
+<body class="app-body font-sans text-dark-slate pt-20">
+
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        
+        <!-- Card Utama: Perencanaan & Alokasi -->
+        <div class="bg-white rounded-3xl shadow-sm border border-border-gray p-6 md:p-8">
+            <div class="mb-6">
+                <h1 class="text-xl font-bold text-dark-slate">Perencanaan & Alokasi Tujuan</h1>
+            </div>
+
+            <!-- Empty State -->
+            <div id="goalsEmpty" class="hidden text-center py-10">
+                <div class="w-20 h-20 bg-primary-blue/10 text-primary-blue rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="ico ico-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                </div>
+                <h2 class="text-lg font-bold mb-2">Belum Ada Target</h2>
+                <p class="text-dark-slate/70 text-sm mb-6">Kamu belum menentukan target keuangan.</p>
+                <a href="simulation.html" class="inline-block bg-primary-blue hover:bg-primary-blue-dark text-white font-semibold px-6 py-2.5 rounded-lg transition text-sm">
+                    Mulai Simulasi
+                </a>
+            </div>
+
+            <!-- List Target -->
+            <div id="goalsFilled" class="hidden space-y-4">
+                <!-- Diisi oleh JS -->
+            </div>
+        </div>
+
+        <!-- Card Achievement / Pencapaian -->
+        <div id="achievementCard" class="hidden bg-white rounded-3xl shadow-sm border border-border-gray p-6 md:p-8">
+            <div class="flex justify-between items-center mb-2">
+                <h2 class="text-xl font-bold text-dark-slate">Pencapaian</h2>
+                <span id="achievementCount" class="bg-primary-green/20 text-primary-green text-xs font-bold px-3 py-1.5 rounded-full">0 / 4</span>
+            </div>
+            <p class="text-sm text-dark-slate/60 mb-6">Selesaikan tantangan untuk membuka pencapaian</p>
+
+            <ul id="listAchievements" class="space-y-3">
+                <!-- Diisi oleh JS -->
+            </ul>
+        </div>
+
+    </main>
+
+    <!-- Modal Sesuaikan Kontribusi (Nabung) -->
+    <div id="contributionModal" class="fixed inset-0 bg-black/50 z-[100] hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 animate-fade-in">
+            <h2 class="text-xl font-bold mb-2">Nabung untuk Target</h2>
+            <p class="text-dark-slate/70 text-sm mb-6">Tambahkan dana ke target <span id="modalTargetName" class="font-bold text-primary-blue">-</span>.</p>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Jumlah Kontribusi (Rp)</label>
+                    <input type="text" id="contributionAmount" placeholder="100.000" class="w-full px-4 py-2.5 border border-border-gray rounded-lg focus:ring-2 focus:ring-primary-blue outline-none bg-light-bg">
+                    <p class="text-xs text-dark-slate/60 mt-1">Saldo bebas: <span id="modalSaldoBebas" class="font-semibold">Rp 0</span></p>
+                </div>
+
+                <div class="flex gap-3">
+                    <button id="cancelContributionBtn" class="flex-1 bg-white border border-border-gray hover:bg-gray-50 text-dark-slate font-semibold py-3 rounded-lg transition">Batal</button>
+                    <button id="confirmContributionBtn" class="flex-1 bg-primary-green hover:bg-green-600 text-white font-semibold py-3 rounded-lg transition shadow-md">Tambahkan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { Layout } from '../js/ui/layout.js';
+        import { Goals } from '../js/logic/goals.js';
+        import { Utils } from '../js/ui/utils.js';
+        Layout.render();
+        Goals.init();
+        
+        Utils.formatRupiahInput(document.getElementById('contributionAmount'));
+    </script>
+</body>
+</html>

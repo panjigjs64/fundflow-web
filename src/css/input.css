@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-blue: #3399FF;
+  --color-primary-blue-dark: #2563EB;
+  --color-primary-green: #33CC66;
+  --color-danger-red: #E95252;
+  --color-dark-slate: #334155;
+  --color-light-bg: #F8FAFC;
+  --color-border-gray: #D9D9D9;
+}
+
+/* --- Animasi Modal --- */
+@keyframes fade-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+.animate-fade-in {
+    animation: fade-in 0.3s ease-out;
+}
+
+/* --- Animasi Toast (Notifikasi) --- */
+@keyframes slide-in-right {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+.animate-slide-in {
+    animation: slide-in-right 0.3s ease-out;
+}

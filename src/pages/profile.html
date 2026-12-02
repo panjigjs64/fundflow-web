@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - FundFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/output.css">
+    <link rel="stylesheet" href="../css/fundflow.css">
+</head>
+<body class="app-body font-sans text-dark-slate pt-20">
+
+    <main class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="ff-page-head">
+            <h1 class="ff-title">Profil Kamu</h1>
+            <p class="ff-lead">Kelola informasi akun dan pengaturan aplikasi.</p>
+        </div>
+
+        <form id="profileForm" class="ff-stack">
+
+            <!-- Ringkasan -->
+            <section class="ff-card ff-profile-head">
+                <div class="ff-avatar" id="profileInitial">-</div>
+                <div>
+                    <h2 id="profileName">-</h2>
+                    <p id="profileEmail">-</p>
+                    <div class="ff-chips" id="profileMeta"></div>
+                </div>
+            </section>
+
+            <!-- Informasi Akun -->
+            <section class="ff-card">
+                <h3>Informasi Akun</h3>
+                <p class="ff-card-sub">Nama ditampilkan di dashboard. Email dipakai untuk masuk dan tidak bisa diubah.</p>
+                <div class="ff-grid-2">
+                    <div class="ff-field">
+                        <label for="inputName">Nama Lengkap</label>
+                        <input type="text" id="inputName" class="ff-input">
+                    </div>
+                    <div class="ff-field">
+                        <label for="inputEmail">Email</label>
+                        <input type="email" id="inputEmail" disabled class="ff-input">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Informasi Akademik -->
+            <section class="ff-card">
+                <h3>Informasi Akademik</h3>
+                <p class="ff-card-sub">Data ini membantu menyesuaikan pengalaman simulasimu.</p>
+                <div class="ff-grid-2">
+                    <div class="ff-field">
+                        <label for="inputInstitusi">Nama Institusi</label>
+                        <input type="text" id="inputInstitusi" class="ff-input">
+                    </div>
+                    <div class="ff-field">
+                        <label for="inputTingkat">Tingkat</label>
+                        <select id="inputTingkat" class="ff-input">
+                            <option value="D3">D3</option>
+                            <option value="S1">S1</option>
+                            <option value="S2">S2</option>
+                            <option value="S3">S3</option>
+                        </select>
+                    </div>
+                    <div class="ff-field">
+                        <label for="inputTahunLulus">Tahun Lulus</label>
+                        <input type="number" id="inputTahunLulus" class="ff-input">
+                    </div>
+                    <div class="ff-field">
+                        <label for="inputTelepon">Nomor Telepon</label>
+                        <input type="tel" id="inputTelepon" class="ff-input">
+                    </div>
+                </div>
+                <div class="ff-actions">
+                    <button type="submit" class="ff-btn ff-btn-primary">Simpan Perubahan</button>
+                </div>
+            </section>
+
+            <!-- Keluar -->
+            <section class="ff-card ff-row">
+                <div>
+                    <h3>Keluar dari akun</h3>
+                    <p class="ff-card-sub" style="margin:0">Data simulasimu tetap tersimpan di perangkat ini.</p>
+                </div>
+                <button type="button" id="logoutBtn" class="ff-btn ff-btn-danger"><svg class="ico " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg> Keluar</button>
+            </section>
+
+        </form>
+
+    </main>
+
+    <script type="module">
+        import { Layout } from '../js/ui/layout.js';
+        import { Profile } from '../js/logic/profile.js';
+        Layout.render();
+        Profile.init();
+    </script>
+</body>
+</html>
